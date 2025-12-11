@@ -1,0 +1,24 @@
+'''
+Program: Data Plot
+ Author: Wilton Oliver
+Purpose: Small program to plot informational 
+         data onto an on-screen graph-chart.
+   Date: 2025-12-10 (yyyy-mm-dd)
+'''
+
+
+import matplotlib.pyplot as plt                             # graph, plotting functions
+import pandas                                               # efficient graph, plotting modifiers
+
+
+file_path = pandas.read_csv("C:\\Users\\wilto\\OneDrive\\Documents\\CIS1511\\Assignments_Submissions\\Lab16\\OHUR.csv")
+file_path["DATE"] = pandas.to_datetime(file_path["DATE"])
+
+plt.figure(figsize=(12,6))
+plt.plot(file_path["DATE"], file_path["OHUR"])
+
+plt.title("Ohio Unemployment (By Month): 1976-2022")
+plt.xlabel("Date (yyyy)")
+plt.ylabel("Uemployment Rate (%)")
+
+plt.show()
